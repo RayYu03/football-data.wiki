@@ -45,31 +45,30 @@
 
 ## 表1.1 欧洲联赛中英对照表
 
-|序号|联赛全名|中文|联赛简称|中文|
-|:--:|:--:|:--:|:--:|:--:|
-|424|European Championships France|欧洲足球锦标赛|EC|欧洲杯|
-|426|Premier League|英格兰足球超级联赛|PL|英超|
-|427|Championship|英格兰足球冠军联赛|ELC|英冠|
-|428|League One|英格兰足球甲级联赛|EL1|英甲|
-|429|FA-Cup|英格兰足总杯|FAC|足总杯|
-|430|1. Bundesliga|德国足球甲级联赛|BL1|德甲|
-|431|2. Bundesliga|德国足球乙级联赛|BL2|德乙|
-|432|DFB-Pokal|德国足协杯|DFB|德国杯|
-|433|Eredivisie|荷兰足球甲级联赛|DED|荷甲|
-|434|Ligue 1|法国足球甲级联赛|FL1|法甲|
-|435|Ligue 2|法国足球乙级联赛|FL2|法乙|
-|436|Primera Division|西班牙足球甲级联赛|PD|西甲|
-|437|Liga Adelante|西班牙足球乙级联赛|SD|西乙|
-|438|Serie A|意大利足球甲级联赛|SA|意甲|
-|439|Primeira Liga|葡萄牙足球超级联赛|PPL|葡超|
-|440|Champions League|欧洲冠军联赛|CL|欧冠|
-|441|Serie B|意大利足球乙级联赛|SB|意乙|
-|442|English National League|英格兰足球全国联赛|ENL|英全联|
-|443|League Two|英格兰足球甲级联赛|EL2|英乙|
-
+|序号|联赛全名|中文|联赛简称|中文|小组赛|
+|:--:|:--:|:--:|:--:|:--:|:--:|
+|424|European Championships France|欧洲足球锦标赛|EC|欧洲杯|√|
+|426|Premier League|英格兰足球超级联赛|PL|英超|×|
+|427|Championship|英格兰足球冠军联赛|ELC|英冠|×|
+|428|League One|英格兰足球甲级联赛|EL1|英甲|×|
+|429|FA-Cup|英格兰足总杯|FAC|足总杯|?|
+|430|1. Bundesliga|德国足球甲级联赛|BL1|德甲|×|
+|431|2. Bundesliga|德国足球乙级联赛|BL2|德乙|×|
+|432|DFB-Pokal|德国足协杯|DFB|德国杯|?|
+|433|Eredivisie|荷兰足球甲级联赛|DED|荷甲|×|
+|434|Ligue 1|法国足球甲级联赛|FL1|法甲|×|
+|435|Ligue 2|法国足球乙级联赛|FL2|法乙|×|
+|436|Primera Division|西班牙足球甲级联赛|PD|西甲|×|
+|437|Liga Adelante|西班牙足球乙级联赛|SD|西乙|×|
+|438|Serie A|意大利足球甲级联赛|SA|意甲|×|
+|439|Primeira Liga|葡萄牙足球超级联赛|PPL|葡超|×|
+|440|Champions League|欧洲冠军联赛|CL|欧冠|√|
+|441|Serie B|意大利足球乙级联赛|SB|意乙|×|
+|442|English National League|英格兰足球全国联赛|ENL|英全联|×|
+|443|League Two|英格兰足球甲级联赛|EL2|英乙|×|
 
 > 注意: English National League 在国内没有统一的简称，`英全联`是我与[崔扬也][cui-yang-ye]讨论之后得出比较合适的简称。
-
+  ?: 无排名数据 
 
 # Team
 
