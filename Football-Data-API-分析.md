@@ -66,6 +66,10 @@
 |442|English National League|英格兰足球全国联赛|ENL|英全联|
 |443|League Two|英格兰足球甲级联赛|EL2|英乙|
 
+
+> 注意: English National League 在国内没有统一的简称，`英全联`是我与[崔扬也][cui-yang-ye]讨论之后得出比较合适的简称。
+
+
 # Team
 
 列出当前联赛下的所有球队。
@@ -142,3 +146,5 @@
     - rank: 排名
     - team: 球队
     - teamId: 球队序号
+
+[cui-yang-ye]: https://www.zhihu.com/people/cui-yang-ye
