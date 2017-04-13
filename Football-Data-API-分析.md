@@ -3,6 +3,7 @@
 以下所有 API 均由 `football-data.org` 提供，本人(Ray Yu)通过官网合法获取。若被告知需停止共享与使用，本人会及时删除此页面与整个项目。  
 请您暸解相关情况，并遵守有关协议。
 
+
 # Competition
 
 列出当前所有的欧洲联赛。
@@ -42,7 +43,7 @@
   - year: 赛季开始时间
 
 
-## 欧洲联赛中英对照
+## 表1.1 欧洲联赛中英对照表
 
 |序号|联赛全名|中文|联赛简称|中文|
 |:--:|:--:|:--:|:--:|:--:|
@@ -71,6 +72,8 @@
 
 
 # Team
+
+## Team 1
 
 列出当前联赛下的所有球队。
 
@@ -102,6 +105,67 @@
     - shortName: 队名缩写
     - squadMarketValue: 估值 (€: 欧元)
 
+
+## Team 2
+
+列出指定球队的信息。
+
+- URL: `http://api.football-data.org/v1/teams/{id}`
+- id: 球队序号
+- 响应实例:
+
+```
+{
+    "crestUrl": "http://upload.wikimedia.org/wikipedia/de/a/aa/Fc_barcelona.svg",
+    "id": 81,
+    "name": "FC Barcelona",
+    "shortName": "Barcelona",
+    "squadMarketValue": "741,500,000 €"
+}
+```
+- 分析:
+  - crestUrl: 队徽链接
+  - id: 球队序号
+  - name: 队名
+  - shortName: 队名缩写
+  - squadMarketValue: 估值 (€: 欧元)
+
+# Player
+
+列出指定球队的所有队员。
+
+- URL: `http://api.football-data.org/v1/teams/{id}/players`
+- id: 联赛序号
+- 响应实例:
+
+```
+{
+    "count": 21,
+    "players": [
+        {
+            "contractUntil": "2018-06-30",
+            "dateOfBirth": "1987-06-24",
+            "id": 3429,
+            "jerseyNumber": 10,
+            "marketValue": "120,000,000 €",
+            "name": "Lionel Messi",
+            "nationality": "Argentina",
+            "position": "Right Wing"
+        },
+        ...
+}
+```
+- 分析:
+  - count: 球员数量
+  - players: 球员
+    - contractUntil: 合约到期时间
+    - dateOfBirth: 出生日期
+    - id: 球员序号
+    - jerseyNumber: 球衣号码
+    - marketValue: 市场价格(欧元)
+    - name: 姓名
+    - nationality: 国籍
+    - position: 球队位置
 
 # LeagueTable
 
@@ -146,6 +210,7 @@
     - rank: 排名
     - team: 球队
     - teamId: 球队序号
+
 
 # Fixture
 
@@ -196,7 +261,7 @@
   - fixtures: 赛程
     - awayTeamId: 客队序号
     - awayTeamName: 客队
-    - competitionId: 比赛序号
+    - competitionId: 联赛序号
     - date: 时间
     - homeTeamId: 主队序号
     - homeTeamName: 主队
@@ -261,7 +326,7 @@
   - fixtures: 赛程
     - awayTeamId: 客队序号
     - awayTeamName: 客队
-    - competitionId: 比赛序号
+    - competitionId: 联赛序号
     - date: 时间
     - homeTeamId: 主队序号
     - homeTeamName: 主队
@@ -341,7 +406,7 @@
   - fixtures: 赛程
     - awayTeamId: 客队序号
     - awayTeamName: 客队
-    - competitionId: 比赛序号
+    - competitionId: 联赛序号
     - date: 时间
     - homeTeamId: 主队序号
     - homeTeamName: 主队
@@ -373,5 +438,78 @@
       - fixture
     - timeFrameEnd: 赛程开始时间
     - timeFrameStart: 赛程结束时间
+
+## Fixture 4
+
+列出指定球队的所有赛程。
+
+- URL: `http://api.football-data.org/v1/teams/{id}/fixtures`
+- id: 联赛序号
+- 可选参数:
+  - season=/\d\d\d\d/
+    - 赛季
+  - timeFrame=/p|n[1-9]{1,2}/
+    - p6: 过去6天
+    - n6: 未来6天
+  - venue=/home|away/
+    - home: 主场
+    - away: 客场
+- 响应实例:
+
+```
+{
+    "count": 48,
+    "fixtures": [
+        {
+            "awayTeamId": 90,
+            "awayTeamName": "Real Betis",
+            "competitionId": 436,
+            "date": "2016-08-20T16:15:00Z",
+            "homeTeamId": 81,
+            "homeTeamName": "FC Barcelona",
+            "id": 154037,
+            "matchday": 1,
+            "odds": {
+                "awayWin": 34.0,
+                "draw": 10.0,
+                "homeWin": 1.08
+            },
+            "result": {
+                "goalsAwayTeam": 2,
+                "goalsHomeTeam": 6,
+                "halfTime": {
+                    "goalsAwayTeam": 1,
+                    "goalsHomeTeam": 3
+                }
+            },
+            "status": "FINISHED"
+        },
+        ...
+}
+```
+
+- 分析:
+  - count: 比赛总数
+  - fixtures: 赛程
+    - awayTeamId: 客队序号
+    - awayTeamName: 客队
+    - competitionId: 联赛序号
+    - date: 时间
+    - homeTeamId: 主队序号
+    - homeTeamName: 主队
+    - id: 赛程序号
+    - matchday: 比赛日
+    - odds: 胜率
+      - awayWin: 客队赢
+      - draw: 平局
+      - homeWin: 主队赢
+    - result: 结果
+      - goalsAwayTeam: 客队进球
+      - goalsHomeTeam: 主队进球
+      - halfTime: 半场比分
+        - goalsAwayTeam: 客队进球
+        - goalsHomeTeam: 主队进球
+    - status: 比赛状态
+
 
 [cui-yang-ye]: https://www.zhihu.com/people/cui-yang-ye
