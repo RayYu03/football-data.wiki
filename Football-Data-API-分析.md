@@ -149,7 +149,9 @@
 
 # Fixture
 
-列出指定联赛下的所有赛程。
+## Fixture 1
+
+列出指定联赛下的所有赛程。（单个）
 
 - URL: `http://api.football-data.org/v1/competitions/{id}/fixtures`
 - id: 联赛序号
@@ -208,5 +210,168 @@
       - goalsAwayTeam: 客队进球
       - goalsHomeTeam: 主队进球
     - status: 比赛状态
+
+## Fixture 2
+
+列出指定联赛下的所有赛程。（多个）
+
+缺省为未来七天所有联赛的赛程。
+
+- URL: `http://api.football-data.org/v1/fixtures`
+- id: 联赛序号
+- 可选参数:
+  - timeFrame=/p|n[1-9]{1,2}/
+    - p6: 过去6天
+    - n6: 未来6天
+  - league=leagueCode
+    - leagueCode: 表1.1中的简称
+    - 分隔符:  `,`
+- 响应实例:
+
+```
+{
+    "count": 10,
+    "fixtures": [
+        {
+            "awayTeamId": 77,
+            "awayTeamName": "Athletic Club",
+            "competitionId": 436,
+            "date": "2017-04-07T18:45:00Z",
+            "homeTeamId": 94,
+            "homeTeamName": "Villarreal CF",
+            "id": 153745,
+            "matchday": 31,
+            "odds": {
+                "awayWin": 3.4,
+                "draw": 3.4,
+                "homeWin": 2.1
+            },
+            "result": {
+                "goalsAwayTeam": 1,
+                "goalsHomeTeam": 3
+            },
+            "status": "FINISHED"
+        },
+        ...
+}
+```
+
+- 分析:
+  - count: 比赛总数
+  - fixtures: 赛程
+    - awayTeamId: 客队序号
+    - awayTeamName: 客队
+    - competitionId: 比赛序号
+    - date: 时间
+    - homeTeamId: 主队序号
+    - homeTeamName: 主队
+    - id: 赛程序号
+    - matchday: 比赛日
+    - odds: 胜率
+      - awayWin: 客队赢
+      - draw: 平局
+      - homeWin: 主队赢
+    - result: 结果
+      - goalsAwayTeam: 客队进球
+      - goalsHomeTeam: 主队进球
+    - status: 比赛状态
+
+## Fixture 3
+
+列出指定比赛的双方最近比赛情况。（多个）
+
+缺省为未来七天所有联赛的赛程。
+
+- URL: `http://api.football-data.org/v1/fixtures/{id}`
+- id: 赛程序号
+- 可选参数:
+  - head2head=/\d+/
+    - 定义要分析的过去双方比赛的数量，缺省为10.
+- 响应实例:
+
+```
+{
+    "fixture": {
+        "awayTeamId": 77,
+        "awayTeamName": "Athletic Club",
+        "competitionId": 436,
+        "date": "2017-04-07T18:45:00Z",
+        "homeTeamId": 94,
+        "homeTeamName": "Villarreal CF",
+        "id": 153745,
+        "matchday": 31,
+        "odds": {
+            "awayWin": 3.4,
+            "draw": 3.4,
+            "homeWin": 2.1
+        },
+        "result": {
+            "goalsAwayTeam": 1,
+            "goalsHomeTeam": 3
+        },
+        "status": "FINISHED"
+    },
+    "head2head": {
+        "awayTeamWins": 3,
+        "count": 10,
+        "draws": 4,
+        "fixtures": [
+            ...
+            ...
+            ],
+        "homeTeamWins": 3,
+        "lastAwayWinAwayTeam": null,
+        "lastHomeWinHomeTeam": {
+            ...
+        },
+        "lastWinAwayTeam": {
+            ...
+        },
+        "lastWinHomeTeam": {
+            ...
+        },
+        "timeFrameEnd": "2017-04-07",
+        "timeFrameStart": "2011-09-24"
+    }
+}
+
+```
+
+- 分析:
+  - fixtures: 赛程
+    - awayTeamId: 客队序号
+    - awayTeamName: 客队
+    - competitionId: 比赛序号
+    - date: 时间
+    - homeTeamId: 主队序号
+    - homeTeamName: 主队
+    - id: 赛程序号
+    - matchday: 比赛日
+    - odds: 胜率
+      - awayWin: 客队赢
+      - draw: 平局
+      - homeWin: 主队赢
+    - result: 结果
+      - goalsAwayTeam: 客队进球
+      - goalsHomeTeam: 主队进球
+    - status: 比赛状态
+  - head2head
+    - awayTeamWins: 客队胜场
+    - homeTeamWins: 主队胜场
+    - count: 比赛数
+    - draws: 平局数
+    - fixtures: 比赛
+      - fixture
+      - fixture
+    - lastAwayWinAwayTeam: 不知道是什么意思
+      - fixture
+    - lastHomeWinHomeTeam: 不知道是什么意思
+      - fixture
+    - lastWinAwayTeam: 最近一场客队赢主队的比赛
+      - fixture
+    - lastWinHomeTeam: 最近一场主队赢客队的比赛
+      - fixture
+    - timeFrameEnd: 赛程开始时间
+    - timeFrameStart: 赛程结束时间
 
 [cui-yang-ye]: https://www.zhihu.com/people/cui-yang-ye
