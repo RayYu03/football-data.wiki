@@ -147,4 +147,66 @@
     - team: 球队
     - teamId: 球队序号
 
+# Fixture
+
+列出指定联赛下的所有赛程。
+
+- URL: `http://api.football-data.org/v1/competitions/{id}/fixtures`
+- id: 联赛序号
+- 可选参数:
+  - timeFrame=/p|n[1-9]{1,2}/
+    - p6: 过去6天
+    - n6: 未来6天
+  - matchday=/\d+/
+    - 比赛日
+- 响应实例:
+
+```
+{
+    "count": 10,
+    "fixtures": [
+        {
+            "awayTeamId": 77,
+            "awayTeamName": "Athletic Club",
+            "competitionId": 436,
+            "date": "2017-04-07T18:45:00Z",
+            "homeTeamId": 94,
+            "homeTeamName": "Villarreal CF",
+            "id": 153745,
+            "matchday": 31,
+            "odds": {
+                "awayWin": 3.4,
+                "draw": 3.4,
+                "homeWin": 2.1
+            },
+            "result": {
+                "goalsAwayTeam": 1,
+                "goalsHomeTeam": 3
+            },
+            "status": "FINISHED"
+        },
+        ...
+}
+```
+
+- 分析:
+  - count: 比赛总数
+  - fixtures: 赛程
+    - awayTeamId: 客队序号
+    - awayTeamName: 客队
+    - competitionId: 比赛序号
+    - date: 时间
+    - homeTeamId: 主队序号
+    - homeTeamName: 主队
+    - id: 赛程序号
+    - matchday: 比赛日
+    - odds: 胜率
+      - awayWin: 客队赢
+      - draw: 平局
+      - homeWin: 主队赢
+    - result: 结果
+      - goalsAwayTeam: 客队进球
+      - goalsHomeTeam: 主队进球
+    - status: 比赛状态
+
 [cui-yang-ye]: https://www.zhihu.com/people/cui-yang-ye
