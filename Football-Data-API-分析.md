@@ -104,6 +104,7 @@
     - shortName: 队名缩写
     - squadMarketValue: 估值 (€: 欧元)
 
+> 注意: 部分低等级球赛（比如英全连）中的 crestUrl、shortName 和 squadMarketValue 可能为 null。
 
 ## Team 2
 
@@ -128,6 +129,8 @@
   - name: 队名
   - shortName: 队名缩写
   - squadMarketValue: 估值 (€: 欧元)
+
+> 注意: 部分低等级球赛（比如英全连）中的 crestUrl、shortName 和 squadMarketValue 可能为 null。
 
 # Player
 
@@ -165,6 +168,10 @@
     - name: 姓名
     - nationality: 国籍
     - position: 球队位置
+
+
+> 注意: 部分低等级球赛（比如英全连）可能无结果。
+
 
 # LeagueTable
 
@@ -210,6 +217,8 @@
     - team: 球队
     - teamId: 球队序号
 
+
+> 注意: 部分低等级球赛（比如英全连）中的 team 可能为 null, crestURI 可能为空。可根据 teamId 找到对应的队名。
 
 # Fixture
 
