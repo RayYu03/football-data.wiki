@@ -2,3 +2,143 @@
 
 以下所有 API 均由 `football-data.org` 提供，本人(Ray Yu)通过官网合法获取。若被告知需停止共享与使用，本人会及时删除此页面与整个项目。  
 请您暸解相关情况，并遵守有关协议。
+
+# Competition
+
+列出当前所有的欧洲联赛。
+
+- URL: `http://api.football-data.org/v1/competitions`
+- 可选参数:
+  - season=/\d\d\d\d/
+    - 赛季开始年份
+- 响应实例:
+
+```
+[
+    {
+        "caption": "European Championships France 2016",
+        "currentMatchday": 7,
+        "id": 424,
+        "lastUpdated": "2016-07-10T21:32:20Z",
+        "league": "EC",
+        "numberOfGames": 51,
+        "numberOfMatchdays": 7,
+        "numberOfTeams": 24,
+        "year": "2016"
+    },
+    ...
+]
+```
+
+- 分析:
+  - caption: 联赛标题
+  - currentMatchday: 当前比赛日
+  - id: 联赛唯一标识符
+  - lastUpdated: 最近更新时间
+  - league: 简称
+  - numberOfGames: 比赛场次总数
+  - numberOfMatchdays: 比赛日总数
+  - numberOfTeams: 球队总数
+  - year: 赛季开始时间
+
+
+## 欧洲联赛中英对照
+
+|序号|联赛全名|中文|联赛简称|中文|
+|:--:|:--:|:--:|:--:|:--:|
+|424|European Championships France|欧洲足球锦标赛|EC|欧洲杯|
+|426|Premier League|英格兰足球超级联赛|PL|英超|
+|427|Championship|英格兰足球冠军联赛|ELC|英冠|
+|428|League One|英格兰足球甲级联赛|EL1|英甲|
+|429|FA-Cup|英格兰足总杯|FAC|足总杯|
+|430|1. Bundesliga|德国足球甲级联赛|BL1|德甲|
+|431|2. Bundesliga|德国足球乙级联赛|BL2|德乙|
+|432|DFB-Pokal|德国足协杯|DFB|德国杯|
+|433|Eredivisie|荷兰足球甲级联赛|DED|荷甲|
+|434|Ligue 1|法国足球甲级联赛|FL1|法甲|
+|435|Ligue 2|法国足球乙级联赛|FL2|法乙|
+|436|Primera Division|西班牙足球甲级联赛|PD|西甲|
+|437|Liga Adelante|西班牙足球乙级联赛|SD|西乙|
+|438|Serie A|意大利足球甲级联赛|SA|意甲|
+|439|Primeira Liga|葡萄牙足球超级联赛|PPL|葡超|
+|440|Champions League|欧洲冠军联赛|CL|欧冠|
+|441|Serie B|意大利足球乙级联赛|SB|意乙|
+|442|English National League|英格兰足球全国联赛|ENL|英全联|
+|443|League Two|英格兰足球甲级联赛|EL2|英乙|
+
+# Team
+
+列出当前联赛下的所有球队。
+
+- URL: `http://api.football-data.org/v1/competitions/{id}/teams`
+- id: 联赛序号
+- 响应实例:
+
+```
+{
+    "count": 20,
+    "teams": [
+        {
+            "crestUrl": "http://upload.wikimedia.org/wikipedia/de/a/aa/Fc_barcelona.svg",
+            "id": 81,
+            "name": "FC Barcelona",
+            "shortName": "Barcelona",
+            "squadMarketValue": "741,500,000 €"
+        },
+        ...
+}
+```
+
+- 分析:
+  - count: 球队总数
+  - teams: 球队
+    - crestUrl: 队徽链接
+    - id: 球队序号
+    - name: 队名
+    - shortName: 队名缩写
+    - squadMarketValue: 估值 (€: 欧元)
+
+
+# LeagueTable
+
+列出指定比赛日下的联赛排名，缺省为当前比赛日。
+
+- URL: `http://api.football-data.org/v1/competitions/{id}/leagueTable`
+- id: 联赛序号
+- 可选参数: matchday=/\d+/
+  - matchday: 比赛日
+- 响应实例:
+
+```
+{
+    "leagueCaption": "Primera Division 2016/17",
+    "matchday": 31,
+    "standing": [
+        {
+            "crestURI": "http://upload.wikimedia.org/wikipedia/de/3/3f/Real_Madrid_Logo.svg",
+            "goalDifference": 48,
+            "goals": 79,
+            "goalsAgainst": 31,
+            "playedGames": 30,
+            "points": 72,
+            "rank": 1,
+            "team": "Real Madrid",
+            "teamId": 86
+        },
+        ...
+}
+```
+
+- 分析:
+  - leagueCaption: 联赛标题
+  - matchday: 当前比赛日
+  - standing: 当前球队排名
+    - crestURI: 队徽
+    - goalDifference: 净胜球
+    - goals: 进球
+    - goalsAgainst: 失球
+    - playedGames: 场次
+    - points: 积分
+    - rank: 排名
+    - team: 球队
+    - teamId: 球队序号
