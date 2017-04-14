@@ -135,6 +135,8 @@ headers = { 'X-Auth-Token': token, 'X-Response-Control': 'minified' }
             "squadMarketValue": "741,500,000 €"
         },
         ...
+        ...
+      ]
 }
 ```
 
@@ -198,6 +200,8 @@ headers = { 'X-Auth-Token': token, 'X-Response-Control': 'minified' }
             "position": "Right Wing"
         },
         ...
+        ...
+      ]
 }
 ```
 - 分析:
@@ -243,6 +247,8 @@ headers = { 'X-Auth-Token': token, 'X-Response-Control': 'minified' }
             "teamId": 86
         },
         ...
+        ...
+    ]
 }
 ```
 
@@ -262,6 +268,12 @@ headers = { 'X-Auth-Token': token, 'X-Response-Control': 'minified' }
 
 
 > 注意: 部分低等级球赛（比如英全连）中的 team 可能为 null, crestURI 可能为空。可根据 teamId 找到对应的队名。
+
+> 注意: 由于欧冠和欧洲杯都是分组比赛，所以与上面的结果有两处不同。
+
+> 属性 `standing` --> `standings`。
+
+> 属性 `standings` 又包括 `ABCDEF`(欧洲杯) 和 `ABCDEFGH`(欧冠) 两种不同的属性。
 
 # Fixture
 
@@ -304,6 +316,8 @@ headers = { 'X-Auth-Token': token, 'X-Response-Control': 'minified' }
             "status": "FINISHED"
         },
         ...
+        ...
+    ]
 }
 ```
 
@@ -334,7 +348,6 @@ headers = { 'X-Auth-Token': token, 'X-Response-Control': 'minified' }
 缺省为未来七天所有联赛的赛程。
 
 - URL: `http://api.football-data.org/v1/fixtures`
-- id: 联赛序号
 - 可选参数:
   - timeFrame=/p|n[1-9]{1,2}/
     - p6: 过去6天
@@ -369,6 +382,10 @@ headers = { 'X-Auth-Token': token, 'X-Response-Control': 'minified' }
             "status": "FINISHED"
         },
         ...
+        ...
+      ],
+      "timeFrameEnd": "2017-04-20",
+      "timeFrameStart": "2017-04-14"
 }
 ```
 
@@ -391,6 +408,9 @@ headers = { 'X-Auth-Token': token, 'X-Response-Control': 'minified' }
       - goalsAwayTeam: 客队进球
       - goalsHomeTeam: 主队进球
     - status: 比赛状态
+    - timeFrameEnd: 赛程开始时间
+    - timeFrameStart: 赛程结束时间
+
 
 ## Fixture 3
 
@@ -454,7 +474,7 @@ headers = { 'X-Auth-Token': token, 'X-Response-Control': 'minified' }
 ```
 
 - 分析:
-  - fixtures: 赛程
+  - fixture: 赛程
     - awayTeamId: 客队序号
     - awayTeamName: 客队
     - competitionId: 联赛序号
@@ -536,6 +556,8 @@ headers = { 'X-Auth-Token': token, 'X-Response-Control': 'minified' }
             "status": "FINISHED"
         },
         ...
+        ...
+    ]
 }
 ```
 
