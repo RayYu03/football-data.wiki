@@ -3,11 +3,16 @@
 以下所有 API 均由 `football-data.org` 提供，本人(Ray Yu)通过官网合法获取。若被告知需停止共享与使用，本人会及时删除此页面与整个项目。  
 请您暸解相关情况，并遵守有关协议。
 
+
 # Headers
 
+```
 headers = { 'X-Auth-Token': token, 'X-Response-Control': 'minified' }
+```
 
 # Competition
+
+## Competition 1
 
 列出当前所有的欧洲联赛。
 
@@ -45,10 +50,44 @@ headers = { 'X-Auth-Token': token, 'X-Response-Control': 'minified' }
   - numberOfTeams: 球队总数
   - year: 赛季开始时间
 
+## Competition 2
+
+列出指定联赛的信息。
+
+- URL: `http://api.football-data.org/v1/competitions/{id}`
+- 可选参数:
+  - id: 联赛序号
+- 响应实例:
+
+```
+{
+    "caption": "Primera Division 2016/17",
+    "currentMatchday": 32,
+    "id": 436,
+    "lastUpdated": "2017-04-13T07:00:11Z",
+    "league": "PD",
+    "numberOfGames": 380,
+    "numberOfMatchdays": 38,
+    "numberOfTeams": 20,
+    "year": "2016"
+}
+```
+
+- 分析:
+  - caption: 联赛标题
+  - currentMatchday: 当前比赛日
+  - id: 联赛唯一标识符
+  - lastUpdated: 最近更新时间
+  - league: 联盟
+  - numberOfGames: 比赛场次总数
+  - numberOfMatchdays: 比赛日总数
+  - numberOfTeams: 球队总数
+  - year: 赛季开始时间
+
 
 ## 表1.1 欧洲联赛中英对照表
 
-|序号|联赛全名|中文|联赛简称|中文|小组赛|
+|序号|联赛全名|中文|联盟|中文|小组赛|
 |:--:|:--:|:--:|:--:|:--:|:--:|
 |424|European Championships France|欧洲足球锦标赛|EC|欧洲杯|√|
 |426|Premier League|英格兰足球超级联赛|PL|英超|×|
@@ -70,8 +109,9 @@ headers = { 'X-Auth-Token': token, 'X-Response-Control': 'minified' }
 |442|English National League|英格兰足球全国联赛|ENL|英全联|×|
 |443|League Two|英格兰足球甲级联赛|EL2|英乙|×|
 
-> 注意: English National League 在国内没有统一的简称，`英全联`是我与[崔扬也][cui-yang-ye]讨论之后得出比较合适的简称。
-  ?: 无排名数据 
+> 注意: English National League 在国内没有统一的缩写，`英全联`是我与[崔扬也][cui-yang-ye]讨论之后得出比较合适的名字。
+
+> ?: 无排名数据
 
 # Team
 
