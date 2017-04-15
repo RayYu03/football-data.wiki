@@ -416,11 +416,7 @@ headers = { 'X-Auth-Token': token}
 
 > 注意: 部分低等级球赛（比如英全连）中的 team 可能为 null, crestURI 可能为空。可根据 teamId 找到对应的队名。
 
-> 注意: 由于欧冠和欧洲杯都是分组比赛，所以与上面的结果有两处不同。
-
-> 属性 `standing` --> `standings`。
-
-> 属性 `standings` 又包括 `ABCDEF`(欧洲杯) 和 `ABCDEFGH`(欧冠) 两种不同的属性。
+> 注意: 欧冠和欧洲杯暂无完整版数据。
 
 # Fixture
 
